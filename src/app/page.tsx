@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { Eyebrow, SectionHeader } from "@/components/brand"
 import { Faq } from "@/components/faq"
+import { TalkCard } from "@/components/talk-card"
 import { HowStory } from "@/components/how-story"
 import { DashboardMotion, FrameMotion, IntakeMotion, IntegrationsMotion, LedgerMotion, RailMotion, WorkflowMotion } from "@/components/motion/motions"
 import { TestimonialsFeatured } from "@/components/testimonials"
@@ -261,45 +262,7 @@ export default function HomePage() {
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <div className="flex flex-col gap-8">
             <h2 id="faq-title" className="ax-h2">Frequently asked questions.</h2>
-            <div className="flex max-w-[420px] flex-col bg-dark text-dark-ink">
-              <div className="flex items-center gap-3 border-b border-dark-hairline px-6 py-4 md:px-8">
-                <span aria-hidden className="size-2 bg-lime" />
-                <span className="ax-label">Talk to us</span>
-              </div>
-              <div className="flex flex-col gap-8 p-6 md:p-8">
-                <p className="ax-h3">Have a workflow in mind? Let’s talk about what we can build together.</p>
-                <ul className="flex flex-col border-t border-dark-hairline">
-                  <li className="border-b border-dark-hairline">
-                    <a href="tel:+918668363694" className="flex items-center gap-4 py-4 text-[15px] text-dark-ink outline-none hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-dark-ink">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" aria-hidden className="size-4 shrink-0 text-dark-muted">
-                        <path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z" />
-                      </svg>
-                      <span className="min-w-0 [overflow-wrap:anywhere]">+91 86683 63694</span>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" aria-hidden className="ml-auto size-4 shrink-0 text-dark-muted">
-                        <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" />
-                      </svg>
-                    </a>
-                  </li>
-                  <li className="border-b border-dark-hairline">
-                    <a href="mailto:axenzo.business@gmail.com" className="flex items-center gap-4 py-4 text-[15px] text-dark-ink outline-none hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-dark-ink">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" aria-hidden className="size-4 shrink-0 text-dark-muted">
-                        <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z" />
-                      </svg>
-                      <span className="min-w-0 [overflow-wrap:anywhere]">axenzo.business@gmail.com</span>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" aria-hidden className="ml-auto size-4 shrink-0 text-dark-muted">
-                        <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" />
-                      </svg>
-                    </a>
-                  </li>
-                </ul>
-                <Link className={cn(buttonVariants(), "self-start")} href="/contact">
-                  Discuss a project
-                  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" data-icon="inline-end">
-                    <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" />
-                  </svg>
-                </Link>
-              </div>
-            </div>
+            <TalkCard />
           </div>
           <Faq
             items={[

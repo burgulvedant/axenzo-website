@@ -47,7 +47,7 @@ export const viewport: Viewport = { themeColor: "#f4f5f3" }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${instrumentSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${instrumentSans.variable} ${jetbrainsMono.variable}`}>
       <head>
         {/* Marks the page as scripted so play-on-load motion can hide its still until it starts. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
