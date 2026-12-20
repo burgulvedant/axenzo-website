@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check:launch": "node scripts/check-launch.mjs",
+    "build:launch": "node scripts/check-launch.mjs && SITE_LAUNCH=1 next build",
+    "build:preview": "PREVIEW_EXPORT=1 next build && node scripts/preview-export.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

@@ -3,6 +3,7 @@ import { SectionHeader } from "@/components/brand"
 import { Faq } from "@/components/faq"
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: { absolute: "AXENZO · Gate 1 · Tokens and states" },
   description: "We help businesses turn manual tasks and repetitive processes into smart, automated workflows.",
 }
