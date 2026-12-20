@@ -1,9 +1,15 @@
 import type { NextConfig } from "next";
 
+// PREVIEW_EXPORT=1 builds a static copy for the private review page
+// (see scripts/preview-export.mjs). Normal builds and Vercel ignore it.
+const preview = process.env.PREVIEW_EXPORT === "1";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Static export doesn't support Cache Components yet, so the review copy
+  // is built without it. Every page here is static either way.
+  ...(preview
+    ? { output: "export", images: { unoptimized: true } }
+    : { cacheComponents: true, partialPrefetching: true }),
   turbopack: {
     rules: {
       "*.css": {
