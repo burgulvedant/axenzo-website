@@ -8,8 +8,8 @@ const nextConfig: NextConfig = {
   // Static export doesn't support Cache Components yet, so the review copy
   // is built without it. Every page here is static either way.
   ...(preview
-    ? { output: "export", images: { unoptimized: true } }
-    : { cacheComponents: true, partialPrefetching: true }),
+    ? { output: "export", images: { unoptimized: true, qualities: [75, 90] } }
+    : { images: { qualities: [75, 90] }, cacheComponents: true, partialPrefetching: true }),
   turbopack: {
     rules: {
       "*.css": {
