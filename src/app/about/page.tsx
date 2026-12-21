@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import { Eyebrow, SectionHeader } from "@/components/brand"
+import { Eyebrow, Gap, SectionHeader } from "@/components/brand"
 import { PrincipleMotion } from "@/components/motion/motions"
 import clouds from "@/assets/photos/clouds.jpg"
 
@@ -160,6 +160,42 @@ export default function AboutPage() {
             <div className="mt-auto flex items-center gap-3 pt-10">
               <span aria-hidden className="h-px w-10 bg-ink" />
               <span className="ax-label text-ink">Vedant Burgul · Founder, AXENZO</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="cofounder-title" className="ax-container pb-[var(--ax-section)]">
+        <SectionHeader index={4} label="The co-founder" />
+        <div className="mt-12 grid border border-hairline bg-surface md:grid-cols-[1fr_minmax(0,340px)]">
+          <div className="border-b border-hairline p-6 md:order-last md:border-b-0 md:border-l md:p-8">
+            <div className="relative flex aspect-[4/5] w-full items-end border border-dashed border-ink bg-surface p-4 ">
+              <div className="flex flex-col gap-1">
+                <span className="ax-label text-ink">[portrait] 4:5</span>
+                <span className="ax-small text-muted-ink">Pranav, co-founder. A real photograph, supplied by AXENZO.</span>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-col p-6 md:p-10 lg:p-14">
+            <span className="ax-label text-muted-ink">A note from the co-founder</span>
+            <blockquote className="mt-8">
+              <p className="text-[clamp(26px,3vw,40px)] leading-[1.15] font-medium tracking-[-0.025em]">
+                “Great technology is built by people who understand problems and work together to solve them.”
+              </p>
+            </blockquote>
+            <div className="mt-10 max-w-[62ch] border-t border-hairline pt-6">
+              <h2 id="cofounder-title" className="ax-h4">
+                Building AXENZO through collaboration, engineering, and a shared vision.
+              </h2>
+              <p className="ax-body mt-3 text-muted-ink">
+                I'm Pranav, Co-Founder of AXENZO. I believe meaningful technology starts with understanding real-world challenges and bringing the right people and ideas together to solve them. At AXENZO, I focus on turning ideas into practical solutions, collaborating with the team, and building systems that help businesses work more efficiently. My goal is to contribute to technology that is not only innovative but genuinely useful.
+              </p>
+              <p className="ax-body mt-3 text-ink">Building better systems, together.</p>
+            </div>
+            <div className="mt-auto flex flex-wrap items-center gap-3 pt-10">
+              <span aria-hidden className="h-px w-10 bg-ink" />
+              <span className="ax-label text-ink">Pranav</span>
+              <Gap inline note="Pranav's surname" className="px-2 py-0.5" />
+              <span className="ax-label text-ink">· Co-founder, AXENZO</span>
             </div>
           </div>
         </div>
