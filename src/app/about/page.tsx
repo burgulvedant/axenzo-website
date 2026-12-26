@@ -133,38 +133,39 @@ export default function AboutPage() {
       </section>
       <section aria-labelledby="founder-title" className="ax-container pb-[var(--ax-section)]">
         <SectionHeader index={3} label="The founder" />
-        <div className="mt-12 grid border border-hairline bg-surface md:grid-cols-[minmax(0,340px)_1fr]">
-          <div className="border-b border-hairline p-6 md:border-r md:border-b-0 md:p-8">
-            <div className="relative aspect-[4/5] w-full overflow-hidden border border-hairline bg-ground">
-              <Image
-                src={founderVedant}
-                alt="Vedant Burgul, founder of AXENZO, speaking at a lectern"
-                fill
-                quality={90}
-                sizes="(min-width: 768px) 340px, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-          <div className="flex flex-col p-6 md:p-10 lg:p-14">
-            <span className="ax-label text-muted-ink">A note from the founder</span>
-            <blockquote className="mt-8">
-              <p className="text-[clamp(26px,3vw,40px)] leading-[1.15] font-medium tracking-[-0.025em]">
+        <div className="mt-12 border border-hairline bg-surface">
+          <div className="relative aspect-[4/5] w-full overflow-hidden md:aspect-[16/8]">
+            <Image
+              src={founderVedant}
+              alt="Vedant Burgul, founder of AXENZO, speaking at a lectern"
+              fill
+              quality={90}
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              className="object-cover object-[50%_28%]"
+            />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/40 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 md:p-10 lg:p-14">
+              <span className="ax-label text-dark-muted">A note from the founder</span>
+              <p className="mt-4 max-w-[26ch] text-[clamp(26px,3.4vw,48px)] leading-[1.1] font-medium tracking-[-0.025em] text-dark-ink">
                 “AXENZO was built on a simple belief: technology should make running a business easier, not more complicated.”
               </p>
-            </blockquote>
-            <div className="mt-10 max-w-[62ch] border-t border-hairline pt-6">
-              <h2 id="founder-title" className="ax-h4">
+            </div>
+          </div>
+          <div className="grid gap-8 border-t border-hairline p-6 md:grid-cols-[1fr_1.4fr] md:p-10 lg:p-14">
+            <div className="flex flex-col justify-between gap-8">
+              <h2 id="founder-title" className="ax-h4 max-w-[28ch]">
                 Building AXENZO with a vision to make business technology more practical.
               </h2>
-              <p className="ax-body mt-3 text-muted-ink">
+              <div className="flex items-center gap-3">
+                <span aria-hidden className="h-px w-10 bg-ink" />
+                <span className="ax-label text-ink">Vedant Burgul · Founder, AXENZO</span>
+              </div>
+            </div>
+            <div className="max-w-[62ch]">
+              <p className="ax-body text-muted-ink">
                 I'm Vedant, the founder of AXENZO. I started AXENZO with a simple belief: technology should make businesses work better, not make their operations more complicated. I'm passionate about building practical software, AI-powered systems and automations that solve real operational challenges. My focus is on understanding how businesses work, identifying where technology can make a difference, and turning those opportunities into solutions that create lasting value.
               </p>
               <p className="ax-body mt-3 text-ink">Let's build something meaningful.</p>
-            </div>
-            <div className="mt-auto flex items-center gap-3 pt-10">
-              <span aria-hidden className="h-px w-10 bg-ink" />
-              <span className="ax-label text-ink">Vedant Burgul · Founder, AXENZO</span>
             </div>
           </div>
         </div>
