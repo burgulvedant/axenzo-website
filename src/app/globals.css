@@ -221,6 +221,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .js [data-onload="pending"] > [data-still] {
     visibility: hidden;
+    /* Fail-safe: if the scripts are slow, show the finished still after a moment. */
+    animation: ax-reveal-still 0s linear 1.4s forwards;
+  }
+  @keyframes ax-reveal-still {
+    to {
+      visibility: visible;
+    }
   }
 }
 

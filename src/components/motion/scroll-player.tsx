@@ -2,7 +2,7 @@
 
 import { Player, type PlayerRef } from "@remotion/player"
 import { Easing, interpolate } from "remotion"
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentType } from "react"
+import { useEffect, useRef, useState, type ComponentType } from "react"
 
 /** One slow ease for everything: no spring, no bounce. */
 const ease = Easing.bezier(0.22, 0.61, 0.36, 1)
@@ -25,19 +25,6 @@ export function rise(frame: number | undefined, t: number, distance = 6) {
 }
 
 type State = "static" | "armed" | "playing"
-
-/**
- * True once the first page load has finished. A block that mounts later (a
- * tab the visitor just clicked) may hide its still and play from the start;
- * blocks present at page load always show their finished still straight away,
- * so nothing is ever blank while the scripts arrive.
- */
-let booted = false
-if (typeof window !== "undefined") {
-  const done = () => window.setTimeout(() => (booted = true), 1500)
-  if (document.readyState === "complete") done()
-  else window.addEventListener("load", done, { once: true })
-}
 
 /**
  * Shows the real, still component, and swaps in a Remotion Player that plays
@@ -67,10 +54,7 @@ export function ScrollPlayer({
   const player = useRef<PlayerRef>(null)
   const [state, setState] = useState<State>("static")
   const [size, setSize] = useState<{ w: number; h: number } | null>(null)
-  const [pending, setPending] = useState(false)
-  useLayoutEffect(() => {
-    if (playOnLoad && booted) setPending(true)
-  }, [playOnLoad])
+  const [pending, setPending] = useState(playOnLoad)
   const inView = useRef(false)
   const timer = useRef<number | undefined>(undefined)
 
@@ -84,7 +68,7 @@ export function ScrollPlayer({
       const r = el.getBoundingClientRect()
       const visible = Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0))
       if (visible >= threshold * r.height) {
-        if (playOnLoad && booted) setState("playing")
+        if (playOnLoad) setState("playing")
         else {
           setPending(false)
           if (loop) timer.current = window.setTimeout(() => inView.current && setState("playing"), loop)
@@ -155,7 +139,7 @@ export function ScrollPlayer({
   }, [state, size, loop])
 
   // A block hidden at this breakpoint has no size; it stays a still.
-  const showPlayer = state !== "static" && size && size.w > 0 && size.h > 0
+  const showPlayer = state === "playing" && size && size.w > 0 && size.h > 0
 
   return (
     <div
