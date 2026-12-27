@@ -105,12 +105,7 @@ export default function PricingPage() {
                 </div>
               </li>
             </ol>
-            <div data-confirm="true" className="border-l border-dashed pl-4 border-ink mt-8">
-              <p className="mt-2 font-mono text-[12px] leading-snug tracking-[0.02em] text-muted-ink">
-                <span className="font-medium text-ink">[confirm]</span>
-                The report calls the Blueprint a short paid phase (1–2 weeks) ending in a fixed-price quote. Confirm before it is said.
-              </p>
-            </div>
+            <p className="ax-small mt-8 max-w-[56ch] border-l border-ink pl-4 text-ink">The Blueprint is a paid phase. It ends in a fixed-price quote.</p>
           </div>
           <div className="flex min-w-0 items-center border-t border-hairline bg-ground bg-[linear-gradient(var(--ax-hairline)_1px,transparent_1px),linear-gradient(90deg,var(--ax-hairline)_1px,transparent_1px)] bg-[size:24px_24px] p-4 md:p-10 lg:border-t-0 lg:border-l">
             <ScopeMotion className="w-full" />
@@ -125,15 +120,9 @@ export default function PricingPage() {
             <Faq
               items={[
                 { q: "Do you have fixed packages?", a: "No fixed packages. No unnecessary features. We scope each project around your requirements, complexity and goals, with transparent pricing tailored to the solution we build." },
-                { q: "How is a project paid for?", a: "" },
+                { q: "How is a project paid for?", a: "The Blueprint is a fixed price. Build is paid in milestone payments, as each working module is delivered and approved." },
               ]}
             />
-            <div data-confirm="true" className="border-l border-dashed pl-4 border-ink">
-              <p className="mt-2 font-mono text-[12px] leading-snug tracking-[0.02em] text-muted-ink">
-                <span className="font-medium text-ink">[confirm]</span>
-                Answer 2 is from the web report (“Fixed for Blueprint; then milestone payments for Build”). The site doesn't say how projects are paid. Confirm before it is said.
-              </p>
-            </div>
           </div>
         </div>
       </section>

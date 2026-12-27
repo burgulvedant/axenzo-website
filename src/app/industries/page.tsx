@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import { contact } from "@/content/site"
 import { Eyebrow, SectionHeader } from "@/components/brand"
 import port from "@/assets/photos/port.jpg"
 import warehouse from "@/assets/photos/warehouse.jpg"
@@ -132,14 +133,17 @@ export default function IndustriesPage() {
         <SectionHeader index={2} label="Where we work" />
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <h2 id="local-title" className="ax-h2">Pune roots.</h2>
-          <div data-confirm="true" className="border-l border-dashed pl-4 border-ink">
+          <div>
             <p className="ax-h3 max-w-[34ch]">
               We start by helping businesses in Pune and Maharashtra. Working locally means we speak your business language.
             </p>
-            <p className="mt-2 font-mono text-[12px] leading-snug tracking-[0.02em] text-muted-ink">
-              <span className="font-medium text-ink">[confirm]</span>
-              From the report. The site doesn't yet name Pune or Maharashtra as a focus. Confirm before it is said.
-            </p>
+            <address className="ax-small mt-8 border-t border-hairline pt-4 text-muted-ink not-italic">
+              {contact.address.map((l) => (
+                <span key={l} className="block">
+                  {l}
+                </span>
+              ))}
+            </address>
           </div>
         </div>
       </section>

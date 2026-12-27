@@ -1,6 +1,6 @@
 import { Gap, StatusDot } from "@/components/brand"
 import { progress, mix, rise } from "@/components/motion/scroll-player"
-import { railSteps, tools } from "@/content/site"
+import { railLines, railSteps, tools } from "@/content/site"
 import { cn } from "@/lib/utils"
 
 /**
@@ -282,7 +282,7 @@ export function Rail({ steps, frame }: FrameProps & { steps: string[] }) {
             >
               <span className="ax-label text-dark-muted">{String(d + 1).padStart(2, "0")}</span>
               <span className="ax-h4 text-dark-ink">{a}</span>
-              <Gap inline={true} tone="dark" note="one line" className="self-start py-0.5" />
+              <span className="ax-small max-w-[22ch] text-dark-muted">{railLines[d]}</span>
             </div>
           </li>
         )

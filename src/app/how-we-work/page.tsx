@@ -97,12 +97,7 @@ export default function HowWeWorkPage() {
                   <dd className="mt-1.5 text-[15px]">Access to your team for interviews, sample data.</dd>
                 </div>
               </dl>
-              <div data-confirm="true" className="border-l border-dashed pl-4 border-ink mt-8">
-                <p className="mt-2 font-mono text-[12px] leading-snug tracking-[0.02em] text-muted-ink">
-                  <span className="font-medium text-ink">[confirm]</span>
-                  The report calls the Blueprint a short paid phase (1–2 weeks) ending in a fixed-price quote. Confirm before it is said.
-                </p>
-              </div>
+              <p className="ax-small mt-8 max-w-[56ch] border-l border-ink pl-4 text-ink">The Blueprint is a paid phase. It ends in a fixed-price quote.</p>
             </div>
             <div className="flex min-w-0 items-center border-t border-hairline bg-ground bg-[linear-gradient(var(--ax-hairline)_1px,transparent_1px),linear-gradient(90deg,var(--ax-hairline)_1px,transparent_1px)] bg-[size:24px_24px] p-4 md:p-10 lg:border-t-0 lg:border-l">
               <ProcessMapMotion className="w-full" />
@@ -128,12 +123,6 @@ export default function HowWeWorkPage() {
                   <dd className="mt-1.5 text-[15px]">Review and approval at each phase.</dd>
                 </div>
               </dl>
-              <div data-confirm="true" className="border-l border-dashed pl-4 border-ink mt-8">
-                <p className="mt-2 font-mono text-[12px] leading-snug tracking-[0.02em] text-muted-ink">
-                  <span className="font-medium text-ink">[confirm]</span>
-                  The report promises the first piece live “in weeks, not months”. Confirm before it is said.
-                </p>
-              </div>
             </div>
             <div className="flex min-w-0 items-center border-t border-hairline bg-ground bg-[linear-gradient(var(--ax-hairline)_1px,transparent_1px),linear-gradient(90deg,var(--ax-hairline)_1px,transparent_1px)] bg-[size:24px_24px] p-4 md:p-10 lg:border-t-0 lg:order-1 lg:border-r">
               <DeliveryMotion className="w-full" />
@@ -159,12 +148,7 @@ export default function HowWeWorkPage() {
                   <dd className="mt-1.5 text-[15px]">Feedback and new requirements as the business evolves.</dd>
                 </div>
               </dl>
-              <div data-confirm="true" className="border-l border-dashed pl-4 border-ink mt-8">
-                <p className="mt-2 font-mono text-[12px] leading-snug tracking-[0.02em] text-muted-ink">
-                  <span className="font-medium text-ink">[confirm]</span>
-                  The report has AXENZO hosting and monitoring client systems (or self-hosting) on a retainer. Confirm before it is said.
-                </p>
-              </div>
+              <p className="ax-small mt-8 max-w-[56ch] border-l border-ink pl-4 text-ink">We can host and monitor your systems for you on a retainer, or you can host them yourself.</p>
             </div>
             <div className="flex min-w-0 items-center border-t border-hairline bg-ground bg-[linear-gradient(var(--ax-hairline)_1px,transparent_1px),linear-gradient(90deg,var(--ax-hairline)_1px,transparent_1px)] bg-[size:24px_24px] p-4 md:p-10 lg:border-t-0 lg:border-l">
               <MonitorMotion className="w-full" />

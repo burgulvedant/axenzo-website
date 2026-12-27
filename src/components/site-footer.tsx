@@ -120,6 +120,15 @@ export function SiteFooter() {
                     {contact.email}
                   </a>
                 </li>
+                <li>
+                  <address className="ax-small text-muted-ink not-italic">
+                    {contact.address.map((l) => (
+                      <span key={l} className="block">
+                        {l}
+                      </span>
+                    ))}
+                  </address>
+                </li>
               </Column>
               <Column title="Elsewhere">
                 {[

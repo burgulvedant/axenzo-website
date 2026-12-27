@@ -11,10 +11,12 @@ import rahulBurgul from "@/assets/people/rahul-burgul.jpg"
 export const contact = {
   phone: "+91 86683 63694",
   phoneHref: "tel:+918668363694",
-  email: "axenzo.business@gmail.com",
+  email: "business@axenzo.co.in",
+  website: "www.axenzo.co.in",
   instagram: "https://www.instagram.com/axenzo.official/",
   linkedin: "https://www.linkedin.com/company/axenzo-tech/",
   place: "Pune, India",
+  address: ["Off No 2, Audi Arcade,", "Opp Lake Town,", "Bibwewadi, Pune - 411037"],
 }
 
 export const nav = [
@@ -34,6 +36,15 @@ export const legal = [
 /** The five-step workflow rail. */
 export const railSteps = ["Intake", "Triage", "Record", "Route", "Report"]
 
+/** One line under each rail step: an illustrative workflow, not a client case. */
+export const railLines = [
+  "Requests arrive from email, forms and WhatsApp.",
+  "Each request is sorted and prioritised.",
+  "The details are captured once, in one place.",
+  "The right person or system picks it up.",
+  "You see status and results in one view.",
+]
+
 /** Tools named in the brief. */
 export const tools = ["Email", "Forms", "WhatsApp", "CRM", "Spreadsheets", "Slack"]
 
@@ -44,7 +55,6 @@ export type Phase = {
   body: string
   deliverables: string
   inputs: string
-  confirm: string
 }
 
 /** Blueprint → Build → Run, from the web report. */
@@ -59,8 +69,6 @@ export const phases: Phase[] = [
     body: "We map your end-to-end process and uncover bottlenecks, then give you a plan for implementation before any work begins.",
     deliverables: "Process diagram, prioritised solution plan, quote.",
     inputs: "Access to your team for interviews, sample data.",
-    confirm:
-      "The report calls the Blueprint a short paid phase (1–2 weeks) ending in a fixed-price quote. Confirm before it is said.",
   },
   {
     name: "Build",
@@ -69,7 +77,6 @@ export const phases: Phase[] = [
     body: "We implement your solution in short sprints. You review and approve each phase, and working modules are delivered incrementally: automated workflows, integrations, dashboards.",
     deliverables: "Working modules, delivered in stages.",
     inputs: "Review and approval at each phase.",
-    confirm: "The report promises the first piece live “in weeks, not months”. Confirm before it is said.",
   },
   {
     name: "Run",
@@ -78,8 +85,6 @@ export const phases: Phase[] = [
     body: "Once live, we continuously improve the solution, add features and resolve any issues as your business grows.",
     deliverables: "Ongoing improvements and support.",
     inputs: "Feedback and new requirements as the business evolves.",
-    confirm:
-      "The report has AXENZO hosting and monitoring client systems (or self-hosting) on a retainer. Confirm before it is said.",
   },
 ]
 
@@ -94,7 +99,7 @@ export type Testimonial = {
 
 /**
  * Real testimonials, supplied by AXENZO (27 Dec 2026) with each client's photo.
- * Quotes are shown exactly as supplied. Set `placeholder: true` to bring back the
+ * Quotes are shown exactly as supplied. Flip the flag below to bring back the
  * "Sample" marks while drafting; a launch build refuses to run while it is true.
  */
 export const testimonials: { placeholder: boolean; items: Testimonial[] } = {

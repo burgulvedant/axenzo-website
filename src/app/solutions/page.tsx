@@ -173,83 +173,70 @@ export default function SolutionsPage() {
       </section>
       <section aria-labelledby="index-title" className="ax-container pb-[var(--ax-section)]">
         <SectionHeader index={2} label="The eight capabilities" />
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
-          <p id="index-title" className="ax-h3 max-w-[30ch]">
-            Whether it's AI, integration or custom apps, we always start with your actual process. We won't shoehorn your team into software; we adapt technology to how you work, then design the solution around that workflow.
+        <div className="mt-12 flex flex-col gap-10">
+          <h2 id="index-title" className="ax-h2 max-w-[22ch]">
+            Whether it's AI, integration or custom apps, we start with your actual process.
+          </h2>
+          <p className="ax-lede max-w-[62ch] text-muted-ink">
+            We won't shoehorn your team into software; we adapt technology to how you work, then design the solution around that work.
           </p>
-          <ol className="grid border-t border-ink md:grid-cols-2 md:gap-x-10">
-            <li className="grid grid-cols-[2.5rem_1fr] border-b border-hairline py-5">
-              <span className="ax-label pt-1 text-muted-ink">01</span>
-              <div>
-                <h3 className="ax-h4">AI agents</h3>
-                <p className="ax-small mt-1 text-muted-ink">
-                  Intelligent assistants that handle customer queries, business tasks and routine operations.
-                </p>
-              </div>
-            </li>
-            <li className="grid grid-cols-[2.5rem_1fr] border-b border-hairline py-5">
-              <span className="ax-label pt-1 text-muted-ink">02</span>
-              <div>
-                <h3 className="ax-h4">Workflow automation</h3>
-                <p className="ax-small mt-1 text-muted-ink">
-                  Automate repetitive processes and reduce manual work across your business.
-                </p>
-              </div>
-            </li>
-            <li className="grid grid-cols-[2.5rem_1fr] border-b border-hairline py-5">
-              <span className="ax-label pt-1 text-muted-ink">03</span>
-              <div>
-                <h3 className="ax-h4">Custom business software</h3>
-                <p className="ax-small mt-1 text-muted-ink">
-                  Purpose-built platforms designed around your company's unique requirements.
-                </p>
-              </div>
-            </li>
-            <li className="grid grid-cols-[2.5rem_1fr] border-b border-hairline py-5">
-              <span className="ax-label pt-1 text-muted-ink">04</span>
-              <div>
-                <h3 className="ax-h4">Operational dashboards</h3>
-                <p className="ax-small mt-1 text-muted-ink">
-                  Bring business data, performance metrics and daily operations into one view.
-                </p>
-              </div>
-            </li>
-            <li className="grid grid-cols-[2.5rem_1fr] border-b border-hairline py-5">
-              <span className="ax-label pt-1 text-muted-ink">05</span>
-              <div>
-                <h3 className="ax-h4">System integrations</h3>
-                <p className="ax-small mt-1 text-muted-ink">
-                  Connect your existing tools, platforms and business applications into a single platform.
-                </p>
-              </div>
-            </li>
-            <li className="grid grid-cols-[2.5rem_1fr] border-b border-hairline py-5">
-              <span className="ax-label pt-1 text-muted-ink">06</span>
-              <div>
-                <h3 className="ax-h4">Data management</h3>
-                <p className="ax-small mt-1 text-muted-ink">
-                  Organise, process and structure business data for better visibility and control.
-                </p>
-              </div>
-            </li>
-            <li className="grid grid-cols-[2.5rem_1fr] border-b border-hairline py-5">
-              <span className="ax-label pt-1 text-muted-ink">07</span>
-              <div>
-                <h3 className="ax-h4">Customer operations</h3>
-                <p className="ax-small mt-1 text-muted-ink">
-                  Streamline enquiries, support requests, follow-ups and service workflows.
-                </p>
-              </div>
-            </li>
-            <li className="grid grid-cols-[2.5rem_1fr] border-b border-hairline py-5">
-              <span className="ax-label pt-1 text-muted-ink">08</span>
-              <div>
-                <h3 className="ax-h4">Decision support</h3>
-                <p className="ax-small mt-1 text-muted-ink">
-                  Turn business information and raw data into useful insights for smarter decisions.
-                </p>
-              </div>
-            </li>
+          <ol className="grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+              <li className="group relative flex min-h-[220px] flex-col justify-between gap-10 bg-surface p-6 transition-colors hover:bg-lime-soft md:p-8">
+                <span className="ax-label text-muted-ink">01</span>
+                <div>
+                  <h3 className="ax-h4">AI agents</h3>
+                  <p className="ax-small mt-2 text-muted-ink">Intelligent assistants that handle customer queries, business tasks and routine operations.</p>
+                </div>
+              </li>
+              <li className="group relative flex min-h-[220px] flex-col justify-between gap-10 bg-surface p-6 transition-colors hover:bg-lime-soft md:p-8">
+                <span className="ax-label text-muted-ink">02</span>
+                <div>
+                  <h3 className="ax-h4">Workflow automation</h3>
+                  <p className="ax-small mt-2 text-muted-ink">Automate repetitive processes and reduce manual work across your business.</p>
+                </div>
+              </li>
+              <li className="group relative flex min-h-[220px] flex-col justify-between gap-10 bg-surface p-6 transition-colors hover:bg-lime-soft md:p-8">
+                <span className="ax-label text-muted-ink">03</span>
+                <div>
+                  <h3 className="ax-h4">Custom business software</h3>
+                  <p className="ax-small mt-2 text-muted-ink">Purpose-built platforms designed around your company's unique requirements.</p>
+                </div>
+              </li>
+              <li className="group relative flex min-h-[220px] flex-col justify-between gap-10 bg-surface p-6 transition-colors hover:bg-lime-soft md:p-8">
+                <span className="ax-label text-muted-ink">04</span>
+                <div>
+                  <h3 className="ax-h4">Operational dashboards</h3>
+                  <p className="ax-small mt-2 text-muted-ink">Bring business data, performance metrics and daily operations into one view.</p>
+                </div>
+              </li>
+              <li className="group relative flex min-h-[220px] flex-col justify-between gap-10 bg-surface p-6 transition-colors hover:bg-lime-soft md:p-8">
+                <span className="ax-label text-muted-ink">05</span>
+                <div>
+                  <h3 className="ax-h4">System integrations</h3>
+                  <p className="ax-small mt-2 text-muted-ink">Connect your existing tools, platforms and business applications into a single platform.</p>
+                </div>
+              </li>
+              <li className="group relative flex min-h-[220px] flex-col justify-between gap-10 bg-surface p-6 transition-colors hover:bg-lime-soft md:p-8">
+                <span className="ax-label text-muted-ink">06</span>
+                <div>
+                  <h3 className="ax-h4">Data management</h3>
+                  <p className="ax-small mt-2 text-muted-ink">Organise, process and structure business data for better visibility and control.</p>
+                </div>
+              </li>
+              <li className="group relative flex min-h-[220px] flex-col justify-between gap-10 bg-surface p-6 transition-colors hover:bg-lime-soft md:p-8">
+                <span className="ax-label text-muted-ink">07</span>
+                <div>
+                  <h3 className="ax-h4">Customer operations</h3>
+                  <p className="ax-small mt-2 text-muted-ink">Streamline enquiries, support requests, follow-ups and service workflows.</p>
+                </div>
+              </li>
+              <li className="group relative flex min-h-[220px] flex-col justify-between gap-10 bg-surface p-6 transition-colors hover:bg-lime-soft md:p-8">
+                <span className="ax-label text-muted-ink">08</span>
+                <div>
+                  <h3 className="ax-h4">Decision support</h3>
+                  <p className="ax-small mt-2 text-muted-ink">Turn business information and raw data into useful insights for smarter decisions.</p>
+                </div>
+              </li>
           </ol>
         </div>
       </section>

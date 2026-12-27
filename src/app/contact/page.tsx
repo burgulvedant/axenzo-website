@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Eyebrow } from "@/components/brand"
 import { ContactForm } from "@/components/contact-form"
+import { contact } from "@/content/site"
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -43,10 +44,22 @@ export default function ContactPage() {
               <div className="grid grid-cols-[6.5rem_1fr] gap-x-4 border-b border-hairline py-5">
                 <dt className="ax-label pt-1.5 text-muted-ink">Email us</dt>
                 <dd>
-                  <a href="mailto:axenzo.business@gmail.com" className="text-[17px] font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ink break-all">
-                    axenzo.business@gmail.com
+                  <a href="mailto:business@axenzo.co.in" className="text-[17px] font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ink break-all">
+                    business@axenzo.co.in
                   </a>
                   <p className="ax-small mt-1 text-muted-ink">Share your project details or business requirements.</p>
+                </dd>
+              </div>
+              <div className="grid grid-cols-[6.5rem_1fr] gap-x-4 border-b border-hairline py-5">
+                <dt className="ax-label pt-1.5 text-muted-ink">Visit us</dt>
+                <dd>
+                  <address className="text-[17px] leading-snug font-medium text-ink not-italic">
+                    {contact.address.map((l) => (
+                      <span key={l} className="block">
+                        {l}
+                      </span>
+                    ))}
+                  </address>
                 </dd>
               </div>
               <div className="grid grid-cols-[6.5rem_1fr] gap-x-4 border-b border-hairline py-5">

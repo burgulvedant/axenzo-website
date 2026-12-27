@@ -261,9 +261,12 @@ export default function HomePage() {
           <Faq
             items={[
               { q: "What does AXENZO actually do?", a: "AXENZO builds custom software, AI-powered solutions and business automations that simplify everyday operations. We help businesses reduce repetitive work, connect disconnected tools and build systems around their specific workflows." },
-              { q: "What kind of businesses can work with AXENZO?", a: "" },
-              { q: "Can AXENZO automate our existing business processes?", a: "" },
-              { q: "How do we get started with AXENZO?", a: "" },
+              { q: "What kind of businesses can work with AXENZO?", a: "We work with product businesses: D2C and e-commerce brands, importers and distributors, manufacturers, and other product businesses whose teams handle repetitive operations such as orders, dispatch and returns. If your niche isn't listed, we tailor our services to your context and goals." },
+              { q: "Can AXENZO automate our existing business processes?", a: "Yes. We always start with your actual process, not with software. We study how your team works today, find the bottlenecks, and design the automation around that work. We won't shoehorn your team into a tool." },
+              { q: "Will we have to replace the tools we already use?", a: "Not by default. We connect your existing tools, platforms and business applications into a single platform, and build custom software only where nothing off the shelf fits the way you work." },
+              { q: "How do we get started with AXENZO?", a: "Tell us about your business and the process you'd like to improve, through the contact page or by calling +91 86683 63694. We begin with a Blueprint: we map your end-to-end process, uncover bottlenecks and give you a plan for implementation before any work begins. Then we build in short sprints, and you review and approve each phase." },
+              { q: "How much does it cost?", a: "There are no fixed packages and no unnecessary features. We scope each project around your requirements, complexity and goals, with transparent pricing tailored to the solution we build. See the pricing page for what shapes the scope." },
+              { q: "What happens after a system goes live?", a: "We keep going. Once live, we continuously improve the solution, add features and resolve any issues as your business grows." },
             ]}
           />
         </div>
