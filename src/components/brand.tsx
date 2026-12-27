@@ -1,30 +1,30 @@
+import Image from "next/image"
 import Link from "next/link"
 
 import { cn, pad2 } from "@/lib/utils"
+import wordmarkDark from "@/assets/brand/wordmark-dark.png"
+import wordmarkLight from "@/assets/brand/wordmark-light.png"
 
-/** Logo A, the X-node: two crossing lines that meet in one lime square. */
-export function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 20 20" aria-hidden className={cn("size-5 shrink-0", className)}>
-      <path d="M3 3 17 17M17 3 3 17" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
-      <rect x="6.5" y="6.5" width="7" height="7" className="fill-lime" />
-    </svg>
-  )
-}
-
+/** The AXENZO wordmark, as supplied by AXENZO. `light` is the ink version for pale grounds. */
 export function Logo({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
   return (
     <Link
       href="/"
       aria-label="AXENZO, home"
       className={cn(
-        "inline-flex items-center gap-[9px] text-[18px] font-semibold tracking-[0.02em] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid",
-        tone === "dark" ? "text-dark-ink focus-visible:outline-dark-ink" : "text-ink focus-visible:outline-ink",
+        "inline-flex items-center outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid",
+        tone === "dark" ? "focus-visible:outline-dark-ink" : "focus-visible:outline-ink",
         className,
       )}
     >
-      <LogoMark />
-      AXENZO
+      <Image
+        src={tone === "dark" ? wordmarkDark : wordmarkLight}
+        alt=""
+        aria-hidden
+        priority
+        sizes="132px"
+        className="h-[15px] w-auto"
+      />
     </Link>
   )
 }

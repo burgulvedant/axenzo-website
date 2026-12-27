@@ -6,8 +6,9 @@ import { cn } from "@/lib/utils"
 import { Eyebrow, SectionHeader } from "@/components/brand"
 import { Faq } from "@/components/faq"
 import { TalkCard } from "@/components/talk-card"
+import { WorkflowFilm } from "@/components/workflow-film"
 import { HowStory } from "@/components/how-story"
-import { DashboardMotion, FrameMotion, IntakeMotion, IntegrationsMotion, LedgerMotion, RailMotion, WorkflowMotion } from "@/components/motion/motions"
+import { DashboardMotion, IntakeMotion, IntegrationsMotion, LedgerMotion, RailMotion, WorkflowMotion } from "@/components/motion/motions"
 import { TestimonialsFeatured } from "@/components/testimonials"
 import forestWater from "@/assets/photos/forest-water.jpg"
 import mistForest from "@/assets/photos/mist-forest.jpg"
@@ -91,9 +92,9 @@ export default function HomePage() {
             <RailMotion />
           </div>
           <div className="mt-12 flex flex-col gap-4">
-            <FrameMotion />
+            <WorkflowFilm />
             <div className="flex flex-col gap-6">
-              <p className="ax-small text-dark-muted">An example pattern, not a client case study.</p>
+              <p className="ax-small text-dark-muted">AXENZO’s own film. An example pattern, not a client case study.</p>
             </div>
           </div>
         </div>
