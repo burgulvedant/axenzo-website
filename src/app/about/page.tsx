@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import { Eyebrow, Gap, SectionHeader } from "@/components/brand"
+import cofounderPranav from "@/assets/photos/cofounder-pranav.jpg"
 import founderVedant from "@/assets/photos/founder-vedant.jpg"
 import { PrincipleMotion } from "@/components/motion/motions"
 import clouds from "@/assets/photos/clouds.jpg"
@@ -171,11 +172,15 @@ export default function AboutPage() {
         <SectionHeader index={4} label="The co-founder" />
         <div className="mt-12 grid border border-hairline bg-surface md:grid-cols-[1fr_minmax(0,340px)]">
           <div className="border-b border-hairline p-6 md:order-last md:border-b-0 md:border-l md:p-8">
-            <div className="relative flex aspect-[4/5] w-full items-end border border-dashed border-ink bg-surface p-4 ">
-              <div className="flex flex-col gap-1">
-                <span className="ax-label text-ink">[portrait] 4:5</span>
-                <span className="ax-small text-muted-ink">Pranav, co-founder. A real photograph, supplied by AXENZO.</span>
-              </div>
+            <div className="relative aspect-[4/5] w-full overflow-hidden border border-hairline bg-ground">
+              <Image
+                src={cofounderPranav}
+                alt="Pranav, co-founder of AXENZO"
+                fill
+                quality={90}
+                sizes="(min-width: 768px) 340px, 100vw"
+                className="object-cover object-top"
+              />
             </div>
           </div>
           <div className="flex flex-col p-6 md:p-10 lg:p-14">
