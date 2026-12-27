@@ -36,11 +36,11 @@ for (const file of walk(dest)) {
   if (file.endsWith(".css")) {
     s = s.replaceAll("/_next/static/media/", "../media/");
   } else {
-    s = s.replaceAll("/_next/", "./next-assets/");
+    s = s.replaceAll("/_next/", "./next-assets/").replaceAll("/media/axenzo-", "./media/axenzo-");
   }
   if (file.endsWith(".html")) {
     s = s.replace(/href="(\/[^"]*)"/g, (m, path) =>
-      /^\/(next-assets|favicon|opengraph|twitter|robots|sitemap)/.test(path) ? `href=".${path}"` : `href="${pageLink(path)}"`,
+      /^\/(next-assets|favicon|icon|apple-icon|media|opengraph|twitter|robots|sitemap)/.test(path) ? `href=".${path}"` : `href="${pageLink(path)}"`,
     );
     s = s.replace(/content="(https?:\/\/[^"]*)"/g, (m) => m); // leave absolute meta alone
     const depth = relative(dest, file).split(sep).length - 1;
