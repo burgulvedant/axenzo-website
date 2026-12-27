@@ -170,18 +170,16 @@ export default function AboutPage() {
       </section>
       <section aria-labelledby="cofounder-title" className="ax-container pb-[var(--ax-section)]">
         <SectionHeader index={4} label="The co-founder" />
-        <div className="mt-12 grid border border-hairline bg-surface md:grid-cols-[1fr_minmax(0,340px)]">
-          <div className="border-b border-hairline p-6 md:order-last md:border-b-0 md:border-l md:p-8">
-            <div className="relative aspect-[4/5] w-full overflow-hidden border border-hairline bg-ground">
-              <Image
-                src={cofounderPranav}
-                alt="Pranav, co-founder of AXENZO"
-                fill
-                quality={90}
-                sizes="(min-width: 768px) 340px, 100vw"
-                className="object-cover object-top"
-              />
-            </div>
+        <div className="mt-12 grid border border-hairline bg-surface md:grid-cols-[1fr_minmax(0,440px)]">
+          <div className="relative aspect-[4/5] border-b border-hairline md:order-last md:aspect-auto md:min-h-[420px] md:border-b-0 md:border-l">
+            <Image
+              src={cofounderPranav}
+              alt="Pranav, co-founder of AXENZO"
+              fill
+              quality={90}
+              sizes="(min-width: 768px) 440px, 100vw"
+              className="object-cover object-[50%_20%]"
+            />
           </div>
           <div className="flex flex-col p-6 md:p-10 lg:p-14">
             <span className="ax-label text-muted-ink">A note from the co-founder</span>
