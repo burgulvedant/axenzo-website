@@ -55,7 +55,7 @@ export default function HomePage() {
         </div>
         <div className="ax-container relative z-10 -mt-[150px] md:-mt-[220px] lg:-mt-[260px]">
           <div className="border border-hairline bg-surface p-6 shadow-lift md:p-8 lg:p-10">
-            <LedgerMotion playOnLoad />
+            <LedgerMotion />
           </div>
         </div>
       </section>

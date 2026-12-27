@@ -2,7 +2,7 @@
 
 import { Player, type PlayerRef } from "@remotion/player"
 import { Easing, interpolate } from "remotion"
-import { useEffect, useRef, useState, type ComponentType } from "react"
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentType } from "react"
 
 /** One slow ease for everything: no spring, no bounce. */
 const ease = Easing.bezier(0.22, 0.61, 0.36, 1)
@@ -25,6 +25,19 @@ export function rise(frame: number | undefined, t: number, distance = 6) {
 }
 
 type State = "static" | "armed" | "playing"
+
+/**
+ * True once the first page load has finished. A block that mounts later (a
+ * tab the visitor just clicked) may hide its still and play from the start;
+ * blocks present at page load always show their finished still straight away,
+ * so nothing is ever blank while the scripts arrive.
+ */
+let booted = false
+if (typeof window !== "undefined") {
+  const done = () => window.setTimeout(() => (booted = true), 1500)
+  if (document.readyState === "complete") done()
+  else window.addEventListener("load", done, { once: true })
+}
 
 /**
  * Shows the real, still component, and swaps in a Remotion Player that plays
@@ -54,7 +67,10 @@ export function ScrollPlayer({
   const player = useRef<PlayerRef>(null)
   const [state, setState] = useState<State>("static")
   const [size, setSize] = useState<{ w: number; h: number } | null>(null)
-  const [pending, setPending] = useState(playOnLoad)
+  const [pending, setPending] = useState(false)
+  useLayoutEffect(() => {
+    if (playOnLoad && booted) setPending(true)
+  }, [playOnLoad])
   const inView = useRef(false)
   const timer = useRef<number | undefined>(undefined)
 
@@ -68,8 +84,11 @@ export function ScrollPlayer({
       const r = el.getBoundingClientRect()
       const visible = Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0))
       if (visible >= threshold * r.height) {
-        if (playOnLoad) setState("playing")
-        else setPending(false)
+        if (playOnLoad && booted) setState("playing")
+        else {
+          setPending(false)
+          if (loop) timer.current = window.setTimeout(() => inView.current && setState("playing"), loop)
+        }
         return
       }
       setPending(false)
@@ -81,7 +100,7 @@ export function ScrollPlayer({
             io?.disconnect()
           }
         },
-        { threshold },
+        { threshold: Math.min(threshold, 0.3) },
       )
       io.observe(el)
     })
@@ -89,7 +108,7 @@ export function ScrollPlayer({
       cancelAnimationFrame(raf)
       io?.disconnect()
     }
-  }, [threshold, playOnLoad])
+  }, [threshold, playOnLoad, loop])
 
   // Looping blocks replay when they come back into view.
   useEffect(() => {
@@ -159,6 +178,7 @@ export function ScrollPlayer({
             compositionHeight={size.h}
             style={{ width: size.w, height: size.h, overflow: "visible" }}
             controls={false}
+            playbackRate={1.5}
             clickToPlay={false}
             doubleClickToFullscreen={false}
             spaceKeyToPlayOrPause={false}
