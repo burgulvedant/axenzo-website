@@ -1,6 +1,7 @@
 "use client"
 
 import { Tabs } from "@base-ui/react/tabs"
+import Image, { type StaticImageData } from "next/image"
 import { useEffect, useRef, useState } from "react"
 
 import { StatusDot } from "@/components/brand"
@@ -24,14 +25,20 @@ function SampleTag({ className }: { className?: string }) {
   )
 }
 
-/** An empty frame where the client's photo or logo goes. */
-function Avatar() {
+/** The client's photo, or an empty frame where it goes. */
+function Avatar({ photo, name, className }: { photo?: StaticImageData; name: string; className?: string }) {
+  if (!photo)
+    return (
+      <span
+        aria-hidden
+        className={cn("grid size-14 shrink-0 place-items-center border border-dashed border-ink font-mono text-[11px] text-muted-ink", className)}
+      >
+        [ ]
+      </span>
+    )
   return (
-    <span
-      aria-hidden
-      className="grid size-11 shrink-0 place-items-center border border-dashed border-ink font-mono text-[11px] text-muted-ink"
-    >
-      [ ]
+    <span className={cn("relative size-14 shrink-0 overflow-hidden border border-hairline bg-ground", className)}>
+      <Image src={photo} alt={name ? `Portrait of ${name}` : ""} fill quality={90} sizes="80px" className="object-cover object-top" />
     </span>
   )
 }
@@ -132,6 +139,7 @@ export function TestimonialsFeatured() {
                 className="group/trig relative flex w-full items-center justify-start gap-4 border-b border-hairline px-6 py-5 text-left text-ink outline-none hover:bg-ground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink focus-visible:outline-solid data-active:bg-lime-soft md:px-8"
               >
                 <span className="ax-label w-6 shrink-0 text-muted-ink">{pad2(i + 1)}</span>
+                {t.photo && <Avatar photo={t.photo} name="" className="size-11" />}
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="text-[15px] font-medium">{t.name}</span>
                   <span className="ax-small text-muted-ink">{t.context}</span>
@@ -165,7 +173,7 @@ export function TestimonialsFeatured() {
                 </p>
               </blockquote>
               <div className="mt-10 flex items-center gap-4 border-t border-hairline pt-6">
-                <Avatar />
+                <Avatar photo={t.photo} name={t.name} className="size-16" />
                 <div className="min-w-0">
                   <div className="text-[15px] font-medium text-ink">{t.name}</div>
                   <div className="ax-small text-muted-ink">{t.role}</div>

@@ -244,13 +244,6 @@ export default function HomePage() {
         <SectionHeader index={4} label="Testimonials" />
         <div className="mt-12 flex flex-wrap items-end justify-between gap-6">
           <h2 id="testimonials-title" className="ax-h2">What clients say.</h2>
-          <p className="max-w-[44ch] border border-dashed border-ink px-3 py-2 font-mono text-[12px] leading-snug tracking-[0.02em] text-ink">
-            <span className="font-medium">[sample]</span>
-            {" "}
-            <span className="text-muted-ink">
-              Placeholder quotes, not client words. Replaced with real, approved testimonials before launch.
-            </span>
-          </p>
         </div>
         <div className="mt-12">
           <div>

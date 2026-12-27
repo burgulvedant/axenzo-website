@@ -1,3 +1,8 @@
+import type { StaticImageData } from "next/image"
+
+import prasadWatpade from "@/assets/people/prasad-watpade.jpg"
+import rahulBurgul from "@/assets/people/rahul-burgul.jpg"
+
 /**
  * Copy shared by more than one page or component.
  * Every claim here comes from AXENZO's own site or web report.
@@ -78,40 +83,38 @@ export const phases: Phase[] = [
   },
 ]
 
-export type Testimonial = { quote: string; name: string; role: string; context?: string }
+export type Testimonial = {
+  quote: string
+  name: string
+  role: string
+  /** The client's organisation. */
+  context?: string
+  photo?: StaticImageData
+}
 
 /**
- * SAMPLE testimonials. `placeholder: true` marks every card "Sample", and a
- * launch build (npm run build:launch) refuses to run until real quotes replace them.
+ * Real testimonials, supplied by AXENZO (27 Dec 2026) with each client's photo.
+ * Quotes are shown exactly as supplied. Set `placeholder: true` to bring back the
+ * "Sample" marks while drafting; a launch build refuses to run while it is true.
  */
-export const testimonials: { placeholder: boolean; items: Testimonial[]; short: Testimonial[] } = {
-  placeholder: true,
+export const testimonials: { placeholder: boolean; items: Testimonial[] } = {
+  placeholder: false,
   items: [
     {
       quote:
-        "Sample testimonial. A client describes the process that used to take their team hours, and what changed once it ran on its own.",
-      name: "[Client name]",
-      role: "[Role, company]",
-      context: "[Industry · project type]",
+        "Working with AXENZO was a great experience. The team understood my requirements, delivered a solution that met my expectations, and maintained clear communication throughout. I appreciate their professionalism and dedication, and I would confidently trust them with future projects.",
+      name: "Rahul Burgul",
+      role: "Founder & Principal Financial Advisor",
+      context: "RB Smart Financial Solutions",
+      photo: rahulBurgul,
     },
     {
       quote:
-        "Sample testimonial. A client explains how their tools now talk to each other, and what that means for their week.",
-      name: "[Client name]",
-      role: "[Role, company]",
-      context: "[Industry · project type]",
+        "I had a really positive experience working with AXENZO. They quickly grasped what I was looking for, kept me updated at every step, and delivered results that hit the mark. Their reliability and attention to detail make them a team I’d gladly work with again.",
+      name: "Prasad Watpade",
+      role: "Data analyst",
+      context: "Daleside mart, Nottingam, UK",
+      photo: prasadWatpade,
     },
-    {
-      quote:
-        "Sample testimonial. A client talks about working with AXENZO: how the problem was understood before anything was built.",
-      name: "[Client name]",
-      role: "[Role, company]",
-      context: "[Industry · project type]",
-    },
-  ],
-  short: [
-    { quote: "Sample. One line on what the team stopped doing by hand.", name: "[Client name]", role: "[Role, company]" },
-    { quote: "Sample. One line on seeing the whole operation in one place.", name: "[Client name]", role: "[Role, company]" },
-    { quote: "Sample. One line on how the project was run.", name: "[Client name]", role: "[Role, company]" },
   ],
 }
