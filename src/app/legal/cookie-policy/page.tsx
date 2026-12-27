@@ -1,33 +1,50 @@
 import type { Metadata } from "next"
-import { Eyebrow } from "@/components/brand"
+import { LegalDoc } from "@/components/legal-doc"
 
 export const metadata: Metadata = {
   title: "Cookie policy",
-  description: "We help businesses turn manual tasks and repetitive processes into smart, automated workflows.",
+  description: "How the AXENZO website uses cookies.",
 }
 
+const sections = [
+  {
+    "title": "What are cookies",
+    "body": [
+      "Cookies are small files that a website stores on your device. They are often used to remember settings or to measure how a site is used."
+    ]
+  },
+  {
+    "title": "Our use of cookies",
+    "body": [
+      "At the time of writing, this website does not set advertising, analytics or tracking cookies. We do not ask you to accept or reject cookies because there is nothing to choose."
+    ]
+  },
+  {
+    "title": "Third-party services",
+    "body": [
+      "Links to services such as Instagram or LinkedIn take you to their sites. Those sites may set their own cookies under their own policies."
+    ]
+  },
+  {
+    "title": "Your browser",
+    "body": [
+      "You can block or delete cookies in your browser settings at any time. The site works without them."
+    ]
+  },
+  {
+    "title": "If this changes",
+    "body": [
+      "If we add analytics or other cookies in future, we will update this page and ask for your consent where required."
+    ]
+  },
+  {
+    "title": "Contact",
+    "body": [
+      "If you have any questions, write to business@axenzo.co.in or visit us at Off No 2, Audi Arcade, Opp Lake Town, Bibwewadi, Pune - 411037, India."
+    ]
+  }
+]
+
 export default function LegalCookiePolicyPage() {
-  return (
-    <>
-      <section className="relative isolate overflow-hidden pb-[var(--ax-section)]">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-[5] [mask-image:linear-gradient(to_bottom,black_0%,black_40%,transparent_100%)]" style={{ backgroundImage: "linear-gradient(var(--ax-hairline) 1px, transparent 1px), linear-gradient(90deg, var(--ax-hairline) 1px, transparent 1px)", backgroundSize: "56px 56px" }} />
-        <div className="ax-container relative z-10 pt-16 lg:pt-24">
-          <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-            <div>
-              <Eyebrow>Legal</Eyebrow>
-              <h1 className="ax-display max-w-[14ch]">Cookie policy</h1>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="ax-container pb-[var(--ax-section)]">
-        <div data-gap="true" className="border border-dashed px-3 py-2 font-mono text-[12px] leading-snug tracking-[0.02em] border-ink text-ink flex items-start gap-2 max-w-[720px]">
-          <span className="font-medium">[gap]</span>
-          <span className="text-muted-ink">
-            AXENZO's own legal text. The live page is a Framer template written for another company (“Monitor, Inc.”, monitor.io), so none of it is used here.
-          </span>
-        </div>
-      </section>
-    </>
-  )
+  return <LegalDoc title="Cookie policy" updated="27 December 2026" intro={"This page explains how www.axenzo.co.in uses cookies and similar technologies."} sections={sections} />
 }
