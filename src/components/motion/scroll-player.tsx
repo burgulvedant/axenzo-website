@@ -1,6 +1,6 @@
 "use client"
 
-import { Player, type PlayerRef } from "@remotion/player"
+import type { PlayerRef } from "@remotion/player"
 import { Easing, interpolate } from "remotion"
 import { useEffect, useRef, useState, type ComponentType } from "react"
 
@@ -25,13 +25,41 @@ export function rise(frame: number | undefined, t: number, distance = 6) {
 }
 
 type State = "static" | "armed" | "playing"
+type PlayerComponent = typeof import("@remotion/player").Player
+
+/**
+ * The Remotion Player is loaded on its own, after the page is interactive, so
+ * it never delays hydration. It is warmed up when the browser is idle and
+ * cached for every block on the page.
+ */
+let playerModule: Promise<PlayerComponent> | undefined
+let loadedPlayer: PlayerComponent | undefined
+function loadPlayer() {
+  playerModule ??= import("@remotion/player").then((m) => (loadedPlayer = m.Player))
+  return playerModule
+}
+function warmPlayer() {
+  const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
+  if (idle) idle(() => void loadPlayer(), { timeout: 1500 })
+  else window.setTimeout(() => void loadPlayer(), 300)
+}
+
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+const STEPS = Array.from({ length: 21 }, (_, i) => i / 20)
 
 /**
  * Shows the real, still component, and swaps in a Remotion Player that plays
- * once when the block scrolls into view. A block already mostly on screen at
- * load stays still unless `playOnLoad` is set. Reduced motion never plays.
- * With `loop` (ms) it replays after that pause while still on screen, and
- * again whenever it scrolls back into view.
+ * once when the block scrolls into view (or straight away if it is already in
+ * view when the page becomes interactive). Reduced motion never plays. With
+ * `loop` (ms) it replays after that pause while still on screen, and again
+ * whenever it scrolls back into view. `playOnLoad` hides the still until the
+ * first play starts, so the finished frame does not flash first; it is shown
+ * anyway after 1.5 s if playback cannot start.
+ *
+ * "In view" means `threshold` of the block is visible, or half the viewport is
+ * filled by it, whichever is less, so tall blocks on phones still trigger.
+ * If the Player cannot start within a moment, the block falls back to its
+ * still, so content is never blank.
  */
 export function ScrollPlayer({
   component,
@@ -55,91 +83,123 @@ export function ScrollPlayer({
   const [state, setState] = useState<State>("static")
   const [size, setSize] = useState<{ w: number; h: number } | null>(null)
   const [pending, setPending] = useState(playOnLoad)
+  const [PlayerC, setPlayerC] = useState<PlayerComponent | undefined>(undefined)
   const inView = useRef(false)
+  const played = useRef(false)
+  const stateRef = useRef<State>("static")
   const timer = useRef<number | undefined>(undefined)
+  stateRef.current = state
 
-  // Decide on first frame whether to play now, arm for scroll, or stay still.
+  // The still is never kept hidden for long, whatever happens.
+  useEffect(() => {
+    if (!playOnLoad) return
+    const t = window.setTimeout(() => setPending(false), 1500)
+    return () => window.clearTimeout(t)
+  }, [playOnLoad])
+
+  // Watch the block for its whole life: layout that settles late (fonts,
+  // images) and scrolling that happened before hydration are both covered.
   useEffect(() => {
     const el = wrap.current
     if (!el) return
-    let io: IntersectionObserver | undefined
-    const raf = requestAnimationFrame(() => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setPending(false)
-      const r = el.getBoundingClientRect()
-      const visible = Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0))
-      if (visible >= threshold * r.height) {
-        if (playOnLoad) setState("playing")
-        else {
-          setPending(false)
-          if (loop) timer.current = window.setTimeout(() => inView.current && setState("playing"), loop)
-        }
-        return
-      }
+    if (reducedMotion()) {
       setPending(false)
-      setState("armed")
-      io = new IntersectionObserver(
-        ([e]) => {
-          if (e.isIntersecting) {
-            setState("playing")
-            io?.disconnect()
-          }
-        },
-        { threshold: Math.min(threshold, 0.3) },
-      )
-      io.observe(el)
-    })
-    return () => {
-      cancelAnimationFrame(raf)
-      io?.disconnect()
+      return
     }
-  }, [threshold, playOnLoad, loop])
-
-  // Looping blocks replay when they come back into view.
-  useEffect(() => {
-    const el = wrap.current
-    if (!el || !loop || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    warmPlayer()
+    setState((s) => (s === "static" ? "armed" : s))
     const io = new IntersectionObserver(
       ([e]) => {
+        const h = el.offsetHeight
+        const need = Math.min(threshold * h, window.innerHeight * 0.5)
+        const on = h > 0 && e.isIntersecting && e.intersectionRect.height >= need - 1
         const was = inView.current
-        inView.current = e.isIntersecting
-        if (e.isIntersecting && !was) setState((s) => (s === "static" ? "playing" : s))
+        inView.current = on
         if (!e.isIntersecting) window.clearTimeout(timer.current)
+        if (on && !was) {
+          if (!played.current || (loop && stateRef.current !== "playing")) {
+            played.current = true
+            window.clearTimeout(timer.current)
+            setState("playing")
+          }
+        } else if (!on && !played.current) {
+          setPending(false)
+        }
       },
-      { threshold: 0.35 },
+      { threshold: STEPS },
     )
     io.observe(el)
     return () => {
       io.disconnect()
       window.clearTimeout(timer.current)
     }
-  }, [loop])
+  }, [threshold, loop])
 
   // The Player renders at the still's exact size.
   useEffect(() => {
     const el = wrap.current
     if (!el || state === "static") return
-    const ro = new ResizeObserver(() => setSize({ w: Math.round(el.offsetWidth), h: Math.round(el.offsetHeight) }))
+    const measure = () => setSize({ w: Math.round(el.offsetWidth), h: Math.round(el.offsetHeight) })
+    measure()
+    const ro = new ResizeObserver(measure)
     ro.observe(el)
     return () => ro.disconnect()
   }, [state])
 
+  // Fetch the Player when a block is about to play (usually already warm).
   useEffect(() => {
-    if (state !== "playing" || !size || !size.w || !size.h) return
-    const p = player.current
-    if (!p) return
+    if (state !== "playing" || PlayerC) return
+    if (loadedPlayer) return setPlayerC(() => loadedPlayer)
+    let live = true
+    loadPlayer()
+      .then((P) => live && setPlayerC(() => P))
+      .catch(() => {
+        if (!live) return
+        setState("static")
+        setPending(false)
+      })
+    return () => {
+      live = false
+    }
+  }, [state, PlayerC])
+
+  const sized = !!size && size.w > 0 && size.h > 0
+  const showPlayer = state === "playing" && !!PlayerC && sized
+
+  useEffect(() => {
+    if (!showPlayer) return
+    let raf = 0
+    let tries = 0
+    let p: PlayerRef | null = null
     const onEnded = () => {
       setState("static")
       if (loop) timer.current = window.setTimeout(() => inView.current && setState("playing"), loop)
     }
-    setPending(false)
-    p.addEventListener("ended", onEnded)
-    p.seekTo(0)
-    p.play()
-    return () => p.removeEventListener("ended", onEnded)
-  }, [state, size, loop])
-
-  // A block hidden at this breakpoint has no size; it stays a still.
-  const showPlayer = state === "playing" && size && size.w > 0 && size.h > 0
+    const start = () => {
+      p = player.current
+      if (!p) {
+        if (tries++ < 60) raf = requestAnimationFrame(start)
+        return
+      }
+      p.addEventListener("ended", onEnded)
+      p.seekTo(0)
+      p.play()
+      setPending(false)
+    }
+    start()
+    // Fallback: if playback has not begun, show the still instead.
+    const guard = window.setTimeout(() => {
+      if (!player.current?.isPlaying() && (player.current?.getCurrentFrame() ?? 0) === 0) {
+        setState("static")
+        setPending(false)
+      }
+    }, 1200)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.clearTimeout(guard)
+      p?.removeEventListener("ended", onEnded)
+    }
+  }, [showPlayer, loop])
 
   return (
     <div
@@ -151,9 +211,9 @@ export function ScrollPlayer({
       <div data-still style={showPlayer ? { visibility: "hidden" } : undefined}>
         {children}
       </div>
-      {showPlayer && (
+      {showPlayer && PlayerC && size && (
         <div className="absolute inset-0">
-          <Player
+          <PlayerC
             ref={player}
             component={component}
             durationInFrames={durationInFrames}
