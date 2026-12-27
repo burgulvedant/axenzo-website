@@ -1,6 +1,5 @@
 "use client"
 
-import { useCurrentFrame } from "remotion"
 import type { ComponentType } from "react"
 
 import { ScrollPlayer } from "@/components/motion/scroll-player"
@@ -23,50 +22,17 @@ import {
 import { railSteps } from "@/content/site"
 
 /**
- * Remotion compositions wrap the very same components the page renders, so
- * the last frame of every animation is the still page.
+ * Each animation renders the very same component the page shows as a still,
+ * driven frame by frame, so the last frame of every animation is the still.
  */
-const Full = ({ children }: { children: React.ReactNode }) => <div className="w-full">{children}</div>
-
-const LedgerComp = () => (
-  <Full>
-    <Ledger frame={useCurrentFrame()} />
-  </Full>
-)
-const RailComp = () => (
-  <Full>
-    <Rail steps={railSteps} frame={useCurrentFrame()} />
-  </Full>
-)
-const FrameComp = () => (
-  <Full>
-    <RecordingFrame frame={useCurrentFrame()} />
-  </Full>
-)
-const principleComps = [0, 1, 2].map((kind) => {
-  const Comp = () => (
-    <Full>
-      <PrincipleArt kind={kind} frame={useCurrentFrame()} />
-    </Full>
-  )
-  Comp.displayName = `Principle${kind}`
-  return Comp
-})
-
 type MotionProps = { className?: string; playOnLoad?: boolean }
 
 /** Turn an interface screen into a block that plays once on scroll. */
 function screenMotion(Screen: ComponentType<FrameProps>, durationInFrames: number) {
-  const Comp = () => (
-    <Full>
-      <Screen className="w-full" frame={useCurrentFrame()} />
-    </Full>
-  )
-  Comp.displayName = `${Screen.name}Composition`
   function Motion({ className, playOnLoad }: MotionProps) {
     return (
       <ScrollPlayer
-        component={Comp}
+        render={(frame) => <Screen className="w-full" frame={frame} />}
         durationInFrames={durationInFrames}
         threshold={0.5}
         className={className}
@@ -76,6 +42,7 @@ function screenMotion(Screen: ComponentType<FrameProps>, durationInFrames: numbe
       </ScrollPlayer>
     )
   }
+  Motion.displayName = `${Screen.name}Motion`
   return Motion
 }
 
@@ -92,7 +59,7 @@ export const ScopeMotion = screenMotion(ScopeScreen, 96)
 /** Hero ledger: plays on load, then replays every 6 seconds while on screen. */
 export function LedgerMotion({ playOnLoad = false, className }: MotionProps) {
   return (
-    <ScrollPlayer component={LedgerComp} durationInFrames={120} playOnLoad={playOnLoad} loop={6000} className={className}>
+    <ScrollPlayer render={(frame) => <Ledger frame={frame} />} durationInFrames={120} playOnLoad={playOnLoad} loop={6000} className={className}>
       <Ledger />
     </ScrollPlayer>
   )
@@ -100,7 +67,7 @@ export function LedgerMotion({ playOnLoad = false, className }: MotionProps) {
 
 export function RailMotion({ className }: MotionProps) {
   return (
-    <ScrollPlayer component={RailComp} durationInFrames={90} threshold={0.6} className={className}>
+    <ScrollPlayer render={(frame) => <Rail steps={railSteps} frame={frame} />} durationInFrames={90} threshold={0.6} className={className}>
       <Rail steps={railSteps} />
     </ScrollPlayer>
   )
@@ -108,7 +75,7 @@ export function RailMotion({ className }: MotionProps) {
 
 export function FrameMotion({ className }: MotionProps) {
   return (
-    <ScrollPlayer component={FrameComp} durationInFrames={66} threshold={0.5} className={className}>
+    <ScrollPlayer render={(frame) => <RecordingFrame frame={frame} />} durationInFrames={66} threshold={0.5} className={className}>
       <RecordingFrame />
     </ScrollPlayer>
   )
@@ -116,7 +83,7 @@ export function FrameMotion({ className }: MotionProps) {
 
 export function PrincipleMotion({ kind, className }: MotionProps & { kind: number }) {
   return (
-    <ScrollPlayer component={principleComps[kind]} durationInFrames={90} threshold={0.6} className={className}>
+    <ScrollPlayer render={(frame) => <PrincipleArt kind={kind} frame={frame} />} durationInFrames={90} threshold={0.6} className={className}>
       <PrincipleArt kind={kind} />
     </ScrollPlayer>
   )

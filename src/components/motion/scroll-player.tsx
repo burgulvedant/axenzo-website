@@ -1,8 +1,7 @@
 "use client"
 
-import type { PlayerRef } from "@remotion/player"
 import { Easing, interpolate } from "remotion"
-import { useEffect, useRef, useState, type ComponentType } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 
 /** One slow ease for everything: no spring, no bounce. */
 const ease = Easing.bezier(0.22, 0.61, 0.36, 1)
@@ -25,89 +24,67 @@ export function rise(frame: number | undefined, t: number, distance = 6) {
 }
 
 type State = "static" | "armed" | "playing"
-type PlayerComponent = typeof import("@remotion/player").Player
 
-/**
- * The Remotion Player is loaded on its own, after the page is interactive, so
- * it never delays hydration. It is warmed up when the browser is idle and
- * cached for every block on the page.
- */
-let playerModule: Promise<PlayerComponent> | undefined
-let loadedPlayer: PlayerComponent | undefined
-function loadPlayer() {
-  playerModule ??= import("@remotion/player").then((m) => (loadedPlayer = m.Player))
-  return playerModule
-}
-function warmPlayer() {
-  const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
-  if (idle) idle(() => void loadPlayer(), { timeout: 1500 })
-  else window.setTimeout(() => void loadPlayer(), 300)
-}
+/** Frames per second of every composition, and the speed they play at. */
+const FPS = 30
+const RATE = 1.5
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 const STEPS = Array.from({ length: 21 }, (_, i) => i / 20)
 
 /**
- * Shows the real, still component, and swaps in a Remotion Player that plays
- * once when the block scrolls into view (or straight away if it is already in
- * view when the page becomes interactive). Reduced motion never plays. With
- * `loop` (ms) it replays after that pause while still on screen, and again
- * whenever it scrolls back into view. `playOnLoad` hides the still until the
- * first play starts, so the finished frame does not flash first; it is shown
- * anyway after 1.5 s if playback cannot start.
+ * Shows the real, still component, and plays an animated copy of it once when
+ * the block scrolls into view (or straight away if it is already in view when
+ * the page becomes interactive). Reduced motion never plays. With `loop` (ms)
+ * it replays after that pause while still on screen, and again whenever it
+ * scrolls back into view.
+ *
+ * The animation is driven by its own clock: each frame is worked out from the
+ * time since it started, so it always moves forward and always finishes, even
+ * if the browser drops frames. The still is hidden only once the animation has
+ * actually advanced, and comes back when it ends. A watchdog returns to the
+ * still if the animation has not finished within its length plus one second.
  *
  * "In view" means `threshold` of the block is visible, or half the viewport is
  * filled by it, whichever is less, so tall blocks on phones still trigger.
- * If the Player cannot start within a moment, the block falls back to its
- * still, so content is never blank.
+ * The still is never hidden before the animation is moving, so `playOnLoad`
+ * no longer hides anything; a block in view when the page becomes interactive
+ * simply plays straight away.
  */
 export function ScrollPlayer({
-  component,
+  render,
   durationInFrames,
   children,
   threshold = 0.45,
-  playOnLoad = false,
   loop,
   className,
 }: {
-  component: ComponentType<Record<string, unknown>>
+  render: (frame: number) => ReactNode
   durationInFrames: number
-  children: React.ReactNode
+  children: ReactNode
   threshold?: number
   playOnLoad?: boolean
   loop?: number
   className?: string
 }) {
   const wrap = useRef<HTMLDivElement>(null)
-  const player = useRef<PlayerRef>(null)
   const [state, setState] = useState<State>("static")
-  const [size, setSize] = useState<{ w: number; h: number } | null>(null)
-  const [pending, setPending] = useState(playOnLoad)
-  const [PlayerC, setPlayerC] = useState<PlayerComponent | undefined>(undefined)
+  const [frame, setFrame] = useState(-1)
   const inView = useRef(false)
   const played = useRef(false)
   const stateRef = useRef<State>("static")
   const timer = useRef<number | undefined>(undefined)
-  stateRef.current = state
-
-  // The still is never kept hidden for long, whatever happens.
   useEffect(() => {
-    if (!playOnLoad) return
-    const t = window.setTimeout(() => setPending(false), 1500)
-    return () => window.clearTimeout(t)
-  }, [playOnLoad])
+    stateRef.current = state
+  }, [state])
 
   // Watch the block for its whole life: layout that settles late (fonts,
   // images) and scrolling that happened before hydration are both covered.
   useEffect(() => {
     const el = wrap.current
     if (!el) return
-    if (reducedMotion()) {
-      setPending(false)
-      return
-    }
-    warmPlayer()
-    setState((s) => (s === "static" ? "armed" : s))
+    if (reducedMotion()) return
+    const arm = requestAnimationFrame(() => setState((s) => (s === "static" ? "armed" : s)))
     const io = new IntersectionObserver(
       ([e]) => {
         const h = el.offsetHeight
@@ -122,113 +99,67 @@ export function ScrollPlayer({
             window.clearTimeout(timer.current)
             setState("playing")
           }
-        } else if (!on && !played.current) {
-          setPending(false)
         }
       },
       { threshold: STEPS },
     )
     io.observe(el)
     return () => {
+      cancelAnimationFrame(arm)
       io.disconnect()
       window.clearTimeout(timer.current)
     }
   }, [threshold, loop])
 
-  // The Player renders at the still's exact size.
+  // Play: one clock, started once per play, always ends in the still.
   useEffect(() => {
-    const el = wrap.current
-    if (!el || state === "static") return
-    const measure = () => setSize({ w: Math.round(el.offsetWidth), h: Math.round(el.offsetHeight) })
-    measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [state])
-
-  // Fetch the Player when a block is about to play (usually already warm).
-  useEffect(() => {
-    if (state !== "playing" || PlayerC) return
-    if (loadedPlayer) return setPlayerC(() => loadedPlayer)
-    let live = true
-    loadPlayer()
-      .then((P) => live && setPlayerC(() => P))
-      .catch(() => {
-        if (!live) return
-        setState("static")
-        setPending(false)
-      })
-    return () => {
-      live = false
-    }
-  }, [state, PlayerC])
-
-  const sized = !!size && size.w > 0 && size.h > 0
-  const showPlayer = state === "playing" && !!PlayerC && sized
-
-  useEffect(() => {
-    if (!showPlayer) return
+    if (state !== "playing") return
+    const last = durationInFrames - 1
+    const lengthMs = (last / (FPS * RATE)) * 1000
+    const t0 = performance.now()
     let raf = 0
-    let tries = 0
-    let p: PlayerRef | null = null
-    const onEnded = () => {
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      cancelAnimationFrame(raf)
+      window.clearTimeout(watchdog)
+      setFrame(-1)
       setState("static")
       if (loop) timer.current = window.setTimeout(() => inView.current && setState("playing"), loop)
     }
-    const start = () => {
-      p = player.current
-      if (!p) {
-        if (tries++ < 60) raf = requestAnimationFrame(start)
-        return
-      }
-      p.addEventListener("ended", onEnded)
-      p.seekTo(0)
-      p.play()
-      setPending(false)
+    const step = () => {
+      const f = Math.min(last, Math.floor(((performance.now() - t0) / 1000) * FPS * RATE))
+      setFrame(f)
+      if (f >= last) return finish()
+      raf = requestAnimationFrame(step)
     }
-    start()
-    // Fallback: if playback has not begun, show the still instead.
-    const guard = window.setTimeout(() => {
-      if (!player.current?.isPlaying() && (player.current?.getCurrentFrame() ?? 0) === 0) {
-        setState("static")
-        setPending(false)
-      }
-    }, 1200)
+    raf = requestAnimationFrame(step)
+    const watchdog = window.setTimeout(finish, lengthMs + 1000)
     return () => {
+      done = true
       cancelAnimationFrame(raf)
-      window.clearTimeout(guard)
-      p?.removeEventListener("ended", onEnded)
+      window.clearTimeout(watchdog)
+      setFrame(-1)
     }
-  }, [showPlayer, loop])
+  }, [state, durationInFrames, loop])
+
+  // The animated copy replaces the still only while it is really advancing.
+  const animating = state === "playing" && frame >= 1
 
   return (
     <div
       ref={wrap}
       className={`relative ${className ?? ""}`}
       data-motion={state}
-      data-onload={pending ? "pending" : undefined}
+      data-frame={animating ? frame : undefined}
     >
-      <div data-still style={showPlayer ? { visibility: "hidden" } : undefined}>
+      <div data-still style={animating ? { visibility: "hidden" } : undefined}>
         {children}
       </div>
-      {showPlayer && PlayerC && size && (
-        <div className="absolute inset-0">
-          <PlayerC
-            ref={player}
-            component={component}
-            durationInFrames={durationInFrames}
-            fps={30}
-            compositionWidth={size.w}
-            compositionHeight={size.h}
-            style={{ width: size.w, height: size.h, overflow: "visible" }}
-            controls={false}
-            playbackRate={1.5}
-            clickToPlay={false}
-            doubleClickToFullscreen={false}
-            spaceKeyToPlayOrPause={false}
-            moveToBeginningWhenEnded={false}
-            initiallyShowControls={false}
-          />
+      {animating && (
+        <div className="absolute inset-0" aria-hidden>
+          {render(frame)}
         </div>
       )}
     </div>
