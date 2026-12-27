@@ -135,7 +135,7 @@ export default function AboutPage() {
       <section aria-labelledby="founder-title" className="ax-container pb-[var(--ax-section)]">
         <SectionHeader index={3} label="The founder" />
         <div className="mt-12 grid border border-hairline bg-surface md:grid-cols-[minmax(0,440px)_1fr]">
-          <div className="relative aspect-[2/3] border-b border-hairline md:border-r md:border-b-0">
+          <div className="relative aspect-[1200/1973] border-b border-hairline md:border-r md:border-b-0">
             <Image
               src={founderVedant}
               alt="Vedant Burgul, founder of AXENZO, speaking at a lectern"
