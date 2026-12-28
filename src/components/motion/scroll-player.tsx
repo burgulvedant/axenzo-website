@@ -33,29 +33,25 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 const STEPS = Array.from({ length: 21 }, (_, i) => i / 20)
 
 /**
- * Shows the real, still component, and plays an animated copy of it once when
- * the block scrolls into view (or straight away if it is already in view when
- * the page becomes interactive). Reduced motion never plays. With `loop` (ms)
- * it replays after that pause while still on screen, and again whenever it
- * scrolls back into view.
+ * Shows the real, still component on the server and without JavaScript. Once
+ * the page is interactive (and motion is allowed), a block waiting below the
+ * fold is "armed": it shows the animation's first frame instead of the
+ * finished picture, so nothing visibly changes when it starts. It starts a
+ * little before it scrolls into view (15% of the viewport below the fold) and,
+ * when it ends, swaps back to the still, which is identical to the last frame.
+ * Reduced motion never arms or plays. With `loop` (ms) it replays after that
+ * pause while still on screen.
  *
  * The animation is driven by its own clock: each frame is worked out from the
- * time since it started, so it always moves forward and always finishes, even
- * if the browser drops frames. The still is hidden only once the animation has
- * actually advanced, and comes back when it ends. A watchdog returns to the
- * still if the animation has not finished within its length plus one second.
- *
- * "In view" means `threshold` of the block is visible, or half the viewport is
- * filled by it, whichever is less, so tall blocks on phones still trigger.
- * The still is never hidden before the animation is moving, so `playOnLoad`
- * no longer hides anything; a block in view when the page becomes interactive
- * simply plays straight away.
+ * time since it started, so it always moves forward and always finishes. A
+ * watchdog returns to the still if it has not finished within its length plus
+ * one second. A block already on screen when the page becomes interactive
+ * plays straight away.
  */
 export function ScrollPlayer({
   render,
   durationInFrames,
   children,
-  threshold = 0.45,
   loop,
   className,
 }: {
@@ -78,38 +74,34 @@ export function ScrollPlayer({
     stateRef.current = state
   }, [state])
 
-  // Watch the block for its whole life: layout that settles late (fonts,
-  // images) and scrolling that happened before hydration are both covered.
+  // Watch the block for its whole life. It starts as soon as any part of it
+  // is within 15% of the viewport below the fold, whatever its height.
   useEffect(() => {
     const el = wrap.current
     if (!el) return
     if (reducedMotion()) return
-    const arm = requestAnimationFrame(() => setState((s) => (s === "static" ? "armed" : s)))
     const io = new IntersectionObserver(
       ([e]) => {
-        const h = el.offsetHeight
-        const need = Math.min(threshold * h, window.innerHeight * 0.5)
-        const on = h > 0 && e.isIntersecting && e.intersectionRect.height >= need - 1
+        const on = el.offsetHeight > 0 && e.isIntersecting
         const was = inView.current
         inView.current = on
-        if (!e.isIntersecting) window.clearTimeout(timer.current)
-        if (on && !was) {
-          if (!played.current || (loop && stateRef.current !== "playing")) {
-            played.current = true
-            window.clearTimeout(timer.current)
-            setState("playing")
-          }
+        if (!on) window.clearTimeout(timer.current)
+        if (on && !was && (!played.current || (loop && stateRef.current !== "playing"))) {
+          played.current = true
+          window.clearTimeout(timer.current)
+          setState("playing")
+        } else if (!on && !played.current) {
+          setState((s) => (s === "static" ? "armed" : s))
         }
       },
-      { threshold: STEPS },
+      { rootMargin: "0px 0px 15% 0px", threshold: 0 },
     )
     io.observe(el)
     return () => {
-      cancelAnimationFrame(arm)
       io.disconnect()
       window.clearTimeout(timer.current)
     }
-  }, [threshold, loop])
+  }, [loop])
 
   // Play: one clock, started once per play, always ends in the still.
   useEffect(() => {
@@ -144,22 +136,24 @@ export function ScrollPlayer({
     }
   }, [state, durationInFrames, loop])
 
-  // The animated copy replaces the still only while it is really advancing.
-  const animating = state === "playing" && frame >= 1
+  // Armed shows frame 0; playing shows the clock's frame. The still and the
+  // animated copy swap in the same render, never leaving a gap.
+  const animating = state === "armed" || state === "playing"
+  const shown = state === "playing" ? Math.max(frame, 0) : 0
 
   return (
     <div
       ref={wrap}
       className={`relative ${className ?? ""}`}
       data-motion={state}
-      data-frame={animating ? frame : undefined}
+      data-frame={animating ? shown : undefined}
     >
       <div data-still style={animating ? { visibility: "hidden" } : undefined}>
         {children}
       </div>
       {animating && (
         <div className="absolute inset-0" aria-hidden>
-          {render(frame)}
+          {render(shown)}
         </div>
       )}
     </div>
