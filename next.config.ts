@@ -9,7 +9,13 @@ const nextConfig: NextConfig = {
   // is built without it. Every page here is static either way.
   ...(preview
     ? { output: "export", images: { unoptimized: true, qualities: [75, 90] } }
-    : { images: { qualities: [75, 90] }, cacheComponents: true, partialPrefetching: true }),
+    : {
+        images: { qualities: [75, 90] },
+        cacheComponents: true,
+        partialPrefetching: true,
+        // The design reference moved from /styleguide to /stylesheet.
+        redirects: async () => [{ source: "/styleguide", destination: "/stylesheet", permanent: true }],
+      }),
   turbopack: {
     rules: {
       "*.css": {
