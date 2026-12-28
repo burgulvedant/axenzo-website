@@ -17,7 +17,7 @@ const linkClass =
 const marks = ["Built around your business", "AI with human oversight", "Ready to scale"]
 
 /** Pages that end without the lime closing band. */
-const NO_BAND = ["/contact", "/styleguide"]
+const NO_BAND = ["/contact", "/stylesheet"]
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (

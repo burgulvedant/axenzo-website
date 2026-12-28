@@ -4,20 +4,19 @@ import { Faq } from "@/components/faq"
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
-  title: { absolute: "AXENZO · Gate 1 · Tokens and states" },
-  description: "We help businesses turn manual tasks and repetitive processes into smart, automated workflows.",
+  title: { absolute: "AXENZO · Stylesheet" },
+  description: "AXENZO design system: colour, type, spacing and components, as used on the site.",
 }
 
-export default function StyleguidePage() {
+export default function StylesheetPage() {
   return (
     <>
       <header className="border-b border-hairline bg-surface">
         <div className="ax-container flex flex-wrap items-center gap-x-6 gap-y-2 py-5">
-          <span className="font-sans text-[17px] font-semibold tracking-[0.08em]">AXENZO</span>
-          <span className="ax-label text-muted-ink">Design system</span>
+          <h1 className="ax-h4">Stylesheet</h1>
           <span className="ax-label ml-auto flex items-center gap-2 text-ink">
             <span aria-hidden className="inline-block size-2 shrink-0 rounded-full bg-lime" />
-            Gate 1 of 3 · tokens and component states · awaiting approval
+            Design system · tokens and components as used on the site
           </span>
         </div>
       </header>
@@ -622,7 +621,7 @@ export default function StyleguidePage() {
                 <label data-slot="field-label" className="items-center text-[13px] font-medium text-ink select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:text-muted-ink peer-disabled:cursor-not-allowed group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:text-muted-ink has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-none has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-1 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50 *:data-[slot=field]:p-2 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10 has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col" htmlFor="in-Filled">
                   Email
                 </label>
-                <input id="in-Filled" data-slot="input" placeholder="you@company.com" tabIndex={-1} className="h-11 w-full min-w-0 rounded-[2px] border border-hairline bg-surface px-3.5 text-[15px] text-ink outline-none placeholder:text-muted-ink hover:border-muted-ink focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:bg-ground disabled:text-muted-ink aria-invalid:border-ink aria-invalid:border-dashed" value="axenzo.business@gmail.com" />
+                <input id="in-Filled" data-slot="input" placeholder="you@company.com" tabIndex={-1} className="h-11 w-full min-w-0 rounded-[2px] border border-hairline bg-surface px-3.5 text-[15px] text-ink outline-none placeholder:text-muted-ink hover:border-muted-ink focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:bg-ground disabled:text-muted-ink aria-invalid:border-ink aria-invalid:border-dashed" value="business@axenzo.co.in" />
               </div>
               <div role="group" data-slot="field" className="group/field flex w-full gap-2 flex-col *:w-full [&>.sr-only]:w-auto" data-invalid="true">
                 <span className="ax-label text-muted-ink">Invalid</span>
